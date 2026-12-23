@@ -8,7 +8,9 @@ function App() {
   const [error, setError] = useState(null)
   const [adminKey, setAdminKey] = useState('')
 
-  const API_BASE = '/api'
+  const API_BASE = import.meta.env.MODE === 'development'
+    ? '/api'
+    : 'https://api1.digitrixmedia.com/MSCE_EXAM_APP/api'
 
   useEffect(() => {
     const interval = setInterval(fetchStats, 5000) // Refresh every 5 seconds
